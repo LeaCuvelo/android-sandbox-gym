@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stripe Checkout</string>
+    <string name="product_name">Producto de prueba</string>
+    <string name="test_mode">Modo test: no se cobra dinero real.</string>
+    <string name="pay">Pagar %1$s</string>
+    <string name="retry_payment">Reintentar pago de %1$s</string>
+    <string name="check_status">Consultar estado</string>
+    <string name="new_order">Nueva orden</string>
+    <string name="loading">Consultando el estado del pago…</string>
+    <string name="confirming">Esperando la confirmación del pago…</string>
+    <string name="payment_canceled">Cancelaste el pago. No se hizo ningún cobro.</string>
+    <string name="payment_declined">El pago no se completó y no se hizo ningún cobro. Podés reintentar.</string>
+    <string name="processing">El pago se está procesando. No hace falta volver a pagar.</string>
+    <string name="succeeded">¡Pago aprobado!</string>
+    <string name="payment_reference">Referencia: %1$s</string>
+    <string name="closed">Esta orden fue cancelada. Creá una nueva para pagar.</string>
+    <string name="not_found">Stripe no encuentra el pago de esta orden. Puede que hayas cambiado de cuenta de test. Creá una orden nueva para seguir.</string>
+    <string name="unverified">No pudimos consultar el estado del pago. Revisá la conexión con el backend y volvé a consultar antes de pagar.</string>
+</resources>
