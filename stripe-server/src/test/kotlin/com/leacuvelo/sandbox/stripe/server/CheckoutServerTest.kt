@@ -49,6 +49,7 @@ class CheckoutServerTest {
         assertEquals(first.body(), second.body())
         assertEquals(listOf("order-$ORDER"), stripe.idempotencyKeys)
         assertTrue(stripe.lastForm.contains("amount=1999&currency=usd"))
+        assertTrue(stripe.lastForm.contains("automatic_payment_methods%5Benabled%5D=true"))
     }
 
     @Test

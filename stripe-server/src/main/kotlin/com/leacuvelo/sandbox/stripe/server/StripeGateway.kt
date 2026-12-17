@@ -42,7 +42,7 @@ class HttpStripeGateway(
         val form = mapOf(
             "amount" to product.amount.toString(),
             "currency" to product.currency,
-            "payment_method_types[]" to "card",
+            "automatic_payment_methods[enabled]" to "true",
             "metadata[order_id]" to orderId,
         ).entries.joinToString("&") { (key, value) -> "${encode(key)}=${encode(value)}" }
 
