@@ -49,6 +49,17 @@ Si cambiás de cuenta de Stripe con una orden en curso, la app avisa que el pago
 
 Límite conocido: si se borra `stripe-server/data/` con una orden a medio pagar, la protección depende solo de la `Idempotency-Key`, que Stripe puede descartar después de 24 horas.
 
+## Historial de órdenes
+
+Cada estado que confirma el backend se guarda en el dispositivo con Room y se ve en "Historial de órdenes".
+
+- La UI depende de `OrderHistory`, en `domain`; Room queda dentro de `data`.
+- El registro lo hace `RecordingPaymentRepository`, que envuelve al repositorio HTTP: el checkout no sabe que existe.
+- No se guarda el client secret. Si falla la base local, el pago sigue igual.
+- Muestra el último estado consultado: una orden vieja no se vuelve a consultar.
+
+El esquema se exporta a `stripe-checkout/schemas/`. Al cambiar una entidad hay que subir la versión y agregar una migración.
+
 ## Claves
 
 No hay ninguna clave en el repo ni en el APK, tampoco de test. El backend las lee del entorno, rechaza las que no sean de test y le pasa a la app solo la publicable. `.env` está en `.gitignore`.
