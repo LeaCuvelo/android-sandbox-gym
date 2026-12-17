@@ -12,6 +12,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,8 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.leacuvelo.sandbox.stripe.R
 import com.leacuvelo.sandbox.stripe.domain.Money
-import java.text.NumberFormat
-import java.util.Currency
 
 @Composable
 fun CheckoutScreen(
@@ -29,6 +28,7 @@ fun CheckoutScreen(
     onPay: () -> Unit,
     onRefresh: () -> Unit,
     onNewOrder: () -> Unit,
+    onHistory: () -> Unit,
 ) {
     Scaffold { padding ->
         Column(
@@ -43,6 +43,11 @@ fun CheckoutScreen(
             Text(stringResource(R.string.product_name), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.test_mode), style = MaterialTheme.typography.bodySmall)
             CheckoutContent(state, onPay, onRefresh, onNewOrder)
+            // Con un pago abriéndose no se puede salir: la hoja de Stripe vive en esta pantalla.
+            val sheetPending = state == CheckoutUiState.Loading || state == CheckoutUiState.Confirming
+            TextButton(onClick = onHistory, enabled = !sheetPending) {
+                Text(stringResource(R.string.history))
+            }
         }
     }
 }
@@ -101,12 +106,6 @@ private fun Message(text: Int, action: Int, onAction: () -> Unit) {
     }
 }
 
-private fun Money.format(): String {
-    val currency = Currency.getInstance(currency.uppercase())
-    val amount = minorUnits.toBigDecimal().movePointLeft(currency.defaultFractionDigits)
-    return NumberFormat.getCurrencyInstance().apply { this.currency = currency }.format(amount)
-}
-
 @Preview(showBackground = true)
 @Composable
 private fun DeclinedPreview() {
@@ -116,6 +115,7 @@ private fun DeclinedPreview() {
             onPay = {},
             onRefresh = {},
             onNewOrder = {},
+            onHistory = {},
         )
     }
 }

@@ -17,4 +17,12 @@
     <string name="closed">Esta orden fue cancelada. Creá una nueva para pagar.</string>
     <string name="not_found">Stripe no encuentra el pago de esta orden. Puede que hayas cambiado de cuenta de test. Creá una orden nueva para seguir.</string>
     <string name="unverified">No pudimos consultar el estado del pago. Revisá la conexión con el backend y volvé a consultar antes de pagar.</string>
+    <string name="history">Historial de órdenes</string>
+    <string name="back">Volver</string>
+    <string name="history_empty">Todavía no hay órdenes.</string>
+    <string name="order_unpaid">Sin pagar</string>
+    <string name="order_processing">En proceso</string>
+    <string name="order_succeeded">Pagada</string>
+    <string name="order_canceled">Cancelada</string>
+    <string name="order_unknown">Estado sin verificar</string>
 </resources>
